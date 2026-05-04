@@ -1,0 +1,169 @@
+# Stellar Kit - AI Agent Guidelines
+
+## Project Context
+This is **Stellar Kit**, an open-source toolkit for the Stellar ecosystem. The project uses a monorepo architecture with pnpm and Turborepo for building modern Stellar blockchain applications.
+
+## Technology Stack
+
+### Frontend (apps/web)
+- **Framework**: Next.js 14 with App Router
+- **Language**: TypeScript (strict mode)
+- **Styling**: Tailwind CSS
+- **Stellar Integration**: @stellar/stellar-sdk, @stellar/freighter-api
+- **State Management**: React hooks (useState, useEffect)
+- **Testing**: Jest/React Testing Library
+
+### Smart Contracts (contracts/*)
+- **Language**: Rust (Soroban)
+- **Target**: wasm32-unknown-unknown
+- **SDK**: soroban-sdk v21.0.0+
+- **Testing**: Rust built-in test framework
+- **Build**: cargo + soroban-cli
+
+### Monorepo
+- **Package Manager**: pnpm (required, not npm)
+- **Build System**: Turborepo
+- **Workspace**: apps/*, contracts/*, packages/*
+
+## Coding Standards
+
+### TypeScript/React
+- Use functional components with hooks
+- Implement proper TypeScript types for all props and state
+- Use absolute imports with @/ aliases
+- Handle loading, error, and success states
+- Follow ESLint and Prettier configurations
+- Use Tailwind CSS classes (no inline styles)
+
+### Rust/Soroban
+- Follow Rust 2021 edition standards
+- Use soroban-sdk for all Stellar interactions
+- Implement comprehensive unit tests
+- Use proper error handling with Result types
+- Document public functions with doc comments
+- Use env.storage() for persistent data
+
+### General
+- All code must be production-ready
+- Include error handling and user feedback
+- Write tests for new functionality
+- Follow conventional commit messages
+- Update documentation when adding features
+
+## Stellar-Specific Guidelines
+
+### Wallet Integration
+- Always check if Freighter is installed before connecting
+- Handle wallet disconnection gracefully
+- Display both formatted and full public keys
+- Use proper error messages for wallet operations
+
+### Contract Interaction
+- Use proper Stellar network configurations
+- Handle transaction failures gracefully
+- Implement proper gas fee estimation
+- Use Soroban RPC for contract calls
+
+### Development Workflow
+- Use `pnpm` commands (not npm)
+- Test contracts with `cargo test`
+- Build contracts with `cargo build --target wasm32-unknown-unknown --release`
+- Use `pnpm dev` for local development
+- Use `pnpm build` for production builds
+
+## File Structure Rules
+
+### Components (apps/web/src/components/*)
+- Each component in its own file
+- Export as default
+- Include TypeScript interfaces for props
+- Use descriptive component names
+
+### Contracts (contracts/*/src/*)
+- Contract implementation in lib.rs
+- Tests in separate test.rs file or #[cfg(test)] modules
+- Cargo.toml with proper soroban-sdk dependency
+- Contract.toml for Soroban configuration
+
+### Pages (apps/web/src/app/*)
+- Use App Router structure
+- Server components for data fetching
+- Client components ('use client') for interactivity
+- Proper metadata and SEO
+
+## Testing Requirements
+
+### Frontend
+- Test all user interactions
+- Mock Stellar SDK functions in tests
+- Test error states and loading states
+- Use React Testing Library
+
+### Contracts
+- Test all public functions
+- Test edge cases and error conditions
+- Use soroban-sdk testutils
+- Test storage operations
+
+## Security Considerations
+
+### Frontend
+- Never expose private keys
+- Validate all user inputs
+- Use HTTPS for all API calls
+- Implement proper error boundaries
+
+### Contracts
+- Validate all input parameters
+- Use proper access control checks
+- Prevent reentrancy attacks
+- Use safe arithmetic operations
+
+## Common Patterns
+
+### Wallet Connection
+```typescript
+const freighterApi = new FreighterApi();
+const isConnected = await freighterApi.isConnected();
+const publicKey = await freighterApi.getPublicKey();
+```
+
+### Contract Structure
+```rust
+#[contractimpl]
+impl ContractName {
+    pub fn initialize(env: Env, admin: Address) {
+        // Initialization logic
+    }
+    
+    pub fn main_function(env: Env, param: Type) -> ReturnType {
+        // Main logic
+    }
+}
+```
+
+## Build Commands
+
+Always use these commands:
+- `pnpm install` - Install dependencies
+- `pnpm dev` - Start development
+- `pnpm build` - Build for production
+- `pnpm test` - Run all tests
+- `pnpm lint` - Run linting
+
+## Important Notes
+
+- This is a **Stellar/Soroban** project - prioritize Stellar ecosystem best practices
+- Always consider the decentralized nature of Stellar in design decisions
+- Use proper Stellar address formats and validation
+- Consider network fees and transaction costs in user experience
+- Implement proper loading states for blockchain operations
+
+## Resources
+
+- [Stellar Developers](https://developers.stellar.org/)
+- [Soroban Documentation](https://soroban.stellar.org/docs)
+- [Freighter API](https://github.com/freighter-app/freighter-api)
+- [Next.js Documentation](https://nextjs.org/docs)
+
+Remember: You are working on a production-ready Stellar toolkit. Quality, security, and user experience are top priorities.

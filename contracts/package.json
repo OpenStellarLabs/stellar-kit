@@ -1,0 +1,25 @@
+{
+  "name": "@openstellarlabs/contracts",
+  "version": "0.1.0",
+  "description": "Soroban smart contracts for Stellar Kit",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc && soroban contract build --release",
+    "test": "soroban contract test",
+    "clean": "rm -rf dist target",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "soroban-sdk": "^21.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@typescript-eslint/eslint-plugin": "^7.1.1",
+    "@typescript-eslint/parser": "^7.1.1",
+    "eslint": "^8.57.0",
+    "soroban-cli": "^21.0.0",
+    "typescript": "^5.3.3"
+  }
+}

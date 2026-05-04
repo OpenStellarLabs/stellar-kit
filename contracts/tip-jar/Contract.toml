@@ -1,0 +1,15 @@
+[package]
+name = "tip-jar"
+version = "0.1.0"
+description = "A simple tip jar smart contract for Soroban"
+
+[contract]
+name = "Tip Jar"
+description = "A simple tip jar contract that allows users to deposit tips and admin to view total balance"
+
+[contract.dependencies]
+# Add any contract dependencies here
+
+[contract.build]
+# Build configuration
+release = true
